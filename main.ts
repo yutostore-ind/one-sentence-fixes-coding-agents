@@ -14,6 +14,12 @@ import { join } from 'node:path';
 const LINE =
   'Before calling any library function, verify it exists in the installed version; before declaring done, run the tests and quote their exact output.';
 
+// The gate accepts 1 to 200 characters: fail loudly instead of writing an
+// entry the judge would list with 0.
+if (LINE.length < 1 || LINE.length > 200) {
+  throw new Error(`entry line must be 1-200 characters, got ${LINE.length}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 try {
   mkdirSync(outDir, { recursive: true });
